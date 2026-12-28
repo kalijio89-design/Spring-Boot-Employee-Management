@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<form id="employeeForm" th:action="@{/add}" th:object="${employee}" method="post">
+		Name:<input type="text" th:field="*{name}"><br> 
+		Dob:<input type="date" id="dob" th:field="*{dob}" th:max="${today}"><br> 
+		position:<input type="text" th:field="*{position}"><br> 
+		Department: <select th:field="*{department_id}" required>
+			<option value="">== Select Department ==</option>
+
+			<option th:each="dep : ${departments}" th:value="${dep.id}"
+				th:text="${dep.name}"></option>
+		</select><br>
+		<input type="submit" value="Add">
+		<input type="reset" value="Reset"><br>
+		<span id="dobError"></span>
+	</form>
+	<script>
+	const form = document.getElementById("employeeForm");
+	const dobInput = document.getElementById("dob");
+	const dobError = document.getElementById("dobError");
+	
+	function validateDob() {
+		const value = dobInput.value;
+		if (!value) {
+			dobError.textContent = "Please Enter Your Birthday";
+			return false;
+		}
+		const [year, month, day] = value.split("-").map(Number);
+		const dob = new Date(year, month - 1, day);
+		
+		const today = new Date();
+		today.setHours(0, 0, 0, 0);
+		if (dob > today) {
+			dobError.textContent = "Invalid Date of Birth";
+			return false;
+		}
+		let age = today.getFullYear() - dob.getFullYear();
+		const todayMonth = today.getMonth();
+		const dobMonth = dob.getMonth();
+
+		const todayDay = today.getDate();
+		const dobDay = dob.getDate();
+		
+		if (todayMonth < dobMonth) {
+			age--;
+		} else if (todayMonth === dobMonth && todayDay < dobDay) {
+			age--;
+		}
+		if (age < 18) {
+			dobError.textContent = "Age must be 18";
+			return false;
+		}
+		dobError.textContent = "";
+		return true;
+	}
+	form.addEventListener("submit", function (e) {
+		if (!validateDob()) {
+			e.preventDefault();
+		}
+	});
+	form.addEventListener("reset", function () {
+		setTimeout(function () {
+			dobError.textContent = "";
+		}, 0);
+	});
+	</script>
+</body>
+</html>

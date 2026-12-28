@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+</head>
+<body>
+    <form th:action="@{/login}" method="post">
+        Email: <input type="email" name="email" required><br>
+        Password: <input type="password" name="password" required><br>
+        <a th:href="@{/forget-password}">Forgot password?</a><br>
+        <input type="submit" value="Login">
+        <input type="button" value="Register">
+    </form>
+</body>
+</html>

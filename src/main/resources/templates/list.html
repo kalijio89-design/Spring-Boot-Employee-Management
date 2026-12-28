@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<table border="1">
+		<thead>
+			<th>ID</th>
+			<th>Name</th>
+			<th>DOB</th>
+			<th>Position</th>
+			<th>Department</th>
+			<th>Action</th>
+		</thead>
+		<tr th:each="emp:${employees}">
+			<td th:text="*{emp.id}"></td>
+			<td th:text="*{emp.name}"></td>
+			<td th:text="*{emp.dob}"></td>
+			<td th:text="*{emp.position}"></td>
+			<td th:text="*{emp.department}"></td>
+			<td>
+			<td>
+            <a th:href="@{/edit/{id}(id=${emp.id})}">Edit</a>
+            <a th:href="@{/delete/{id}(id=${emp.id})}">Delete</a>
+            </td>
+		
+			
+		</tr>
+	</table>
+</body>
+</html>
